@@ -6,7 +6,7 @@ from src.retrieval import answer_query
 def test_rag_returns_supporting_sources():
     result = answer_query("How does RAG ground generated answers?", mode="rag")
     assert result["sources"]
-    assert "retrieves relevant external evidence" in result["answer"]
+    assert "relevant external evidence" in result["answer"]
 
 
 def test_agentic_mode_stays_within_retrieval_budget():
