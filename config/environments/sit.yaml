@@ -1,0 +1,3 @@
+top_k: 2
+min_relevance: 0.03
+max_retrieval_steps: 2

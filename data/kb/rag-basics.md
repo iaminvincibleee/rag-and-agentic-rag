@@ -1,0 +1,1 @@
+Retrieval-augmented generation (RAG) retrieves relevant external evidence and supplies it to a language model before generation. Grounding an answer in retrieved context can improve factuality and lets an application cite source documents. Retrieval quality, source freshness, and context limits remain important failure modes.

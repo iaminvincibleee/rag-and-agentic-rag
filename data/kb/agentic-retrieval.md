@@ -1,0 +1,1 @@
+Agentic RAG allows a bounded controller to choose retrieval actions such as searching, refining a query, or stopping. It can help with ambiguous questions but adds latency and complexity. Limit the number of retrieval steps, keep tools read-only, and abstain when evidence is insufficient.

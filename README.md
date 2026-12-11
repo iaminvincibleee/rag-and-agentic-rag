@@ -1,14 +1,24 @@
 # RAG & Agentic RAG
 
-A portfolio exploring retrieval-augmented generation, from a transparent baseline to agentic retrieval workflows. The emphasis is on grounding, retrieval quality, and evaluation—not just fluent answers.
+A fully local, runnable retrieval demo. The baseline uses TF-IDF to retrieve passages from the included mini knowledge base and returns an extractive answer with source IDs. The agentic path can perform one bounded query-expansion/retrieval step when initial relevance is weak. No LLM, vector database, API key, or external corpus download is required.
 
-## Project showcase
+## Run
 
-- **Baseline RAG** — ingest and chunk a small public corpus, retrieve relevant passages, and generate answers with source references.
-- **Retrieval experiments** — compare chunking, metadata filters, embedding models, and reranking using a fixed question set.
-- **Agentic RAG** — let an agent choose among bounded retrieval actions (for example, search, refine, or stop) and compare it with baseline RAG.
-- **Evaluation** — inspect answer correctness, faithfulness, retrieval relevance, latency, and cost; retain examples of failures.
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+pip install -r requirements.txt
+python -m src.app --query "How does RAG ground an answer?" --mode rag
+python -m src.app --query "How does RAG ground an answer?" --mode agentic --environment dev
+pytest
+```
 
-## Responsible use
+## Project contents
 
-Use sources you have permission to process. Cite retrieved evidence, acknowledge when evidence is insufficient, and protect sensitive content in indexes and logs. An agent should not be allowed to access arbitrary files or take consequential actions without explicit approval.
+- `src/retrieval.py` — local TF-IDF index, ranking, and bounded query expansion.
+- `data/kb/` — short illustrative source documents.
+- `config/environments/` — non-secret retrieval settings for dev/SIT/UAT/prod.
+- `tests/` — grounding, abstention, and retrieval-budget checks.
+- `Dockerfile` — reproducible CLI container.
+
+This is an educational retrieval baseline, not a production RAG service. It does not generate free-form LLM answers. For a production extension, add a licensed corpus, access controls, index refresh strategy, a model adapter, and retrieval/answer evaluations; keep citations and abstention behavior.

@@ -1,0 +1,1 @@
+Evaluate retrieval separately from answer generation. Measure whether relevant passages appear in the top results, inspect missed evidence, and compare chunking and ranking choices on a fixed question set. RAG evaluation should also check faithfulness, correctness, latency, and cost.
